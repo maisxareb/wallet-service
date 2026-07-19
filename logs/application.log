@@ -1,0 +1,48 @@
+2026-07-19 06:13:07.131 [main] INFO  c.w.controller.WalletControllerTest - Starting WalletControllerTest using Java 21.0.11 with PID 12408 (started by maisx in C:\Users\maisx\Desktop\Itrum)
+2026-07-19 06:13:07.135 [main] DEBUG c.w.controller.WalletControllerTest - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-07-19 06:13:07.136 [main] INFO  c.w.controller.WalletControllerTest - No active profile set, falling back to 1 default profile: "default"
+2026-07-19 06:13:09.734 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-07-19 06:13:09.734 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-07-19 06:13:09.736 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-07-19 06:13:09.771 [main] INFO  c.w.controller.WalletControllerTest - Started WalletControllerTest in 3.006 seconds (process running for 4.125)
+2026-07-19 06:13:10.281 [main] INFO  c.w.controller.WalletController - Received wallet operation request: walletId=1c87d9d4-7cc5-4794-98d1-857ec5f7c7bb, operation=DEPOSIT, amount=100.00
+2026-07-19 06:13:10.287 [main] INFO  c.w.controller.WalletController - Wallet operation completed successfully: walletId=1c87d9d4-7cc5-4794-98d1-857ec5f7c7bb, new balance=1100.00
+2026-07-19 06:13:10.431 [main] INFO  c.w.controller.WalletController - Received wallet operation request: walletId=7a14d00b-b680-41a2-b3ea-ff2ba117174c, operation=WITHDRAW, amount=999999.00
+2026-07-19 06:13:10.437 [main] WARN  c.w.exception.GlobalExceptionHandler - Insufficient funds: Insufficient funds in wallet 7a14d00b-b680-41a2-b3ea-ff2ba117174c. Required: 999999.00, Available: 1000.00 at path: /api/v1/wallet
+2026-07-19 06:13:10.757 [main] DEBUG c.w.service.WalletService - Processing DEPOSIT operation for wallet: 72ca760b-e75c-48a3-b500-5197a2c6dab5, amount: 100.00
+2026-07-19 06:13:10.758 [main] INFO  c.w.service.WalletService - Deposit of 100.00 to wallet 72ca760b-e75c-48a3-b500-5197a2c6dab5. Balance changed: 1000.00 -> 1100.00
+2026-07-19 06:13:10.759 [main] WARN  c.w.service.WalletService - Optimistic lock exception for wallet: 72ca760b-e75c-48a3-b500-5197a2c6dab5, retrying...
+2026-07-19 06:13:10.769 [main] DEBUG c.w.service.WalletService - Getting balance for wallet: 197ff2b8-190c-4874-92d8-28b7c8d62136
+2026-07-19 06:13:10.774 [main] DEBUG c.w.service.WalletService - Processing WITHDRAW operation for wallet: ff2e3d0f-c92a-43b5-b0a1-406e77e782b7, amount: 200.00
+2026-07-19 06:13:10.778 [main] DEBUG c.w.service.WalletService - Processing DEPOSIT operation for wallet: beb111a0-990b-4185-a53e-7c11889b8898, amount: 500.00
+2026-07-19 06:13:10.779 [main] INFO  c.w.service.WalletService - Deposit of 500.00 to wallet beb111a0-990b-4185-a53e-7c11889b8898. Balance changed: 1000.00 -> 1500.00
+2026-07-19 06:13:10.783 [main] DEBUG c.w.service.WalletService - Processing DEPOSIT operation for wallet: 351d2b4f-ad12-4530-93a0-4817d655e8be, amount: 100.00
+2026-07-19 06:13:10.784 [main] ERROR c.w.service.WalletService - Wallet not found: 351d2b4f-ad12-4530-93a0-4817d655e8be
+2026-07-19 06:13:10.786 [main] DEBUG c.w.service.WalletService - Getting balance for wallet: e4815e23-ee5c-4de5-8d9d-fa1795b53911
+2026-07-19 06:13:10.787 [main] ERROR c.w.service.WalletService - Wallet not found: e4815e23-ee5c-4de5-8d9d-fa1795b53911
+2026-07-19 06:13:10.789 [main] DEBUG c.w.service.WalletService - Processing WITHDRAW operation for wallet: 0400ed22-7e60-4059-be8c-11ee51a910f6, amount: 300.00
+2026-07-19 06:13:10.790 [main] INFO  c.w.service.WalletService - Withdraw of 300.00 from wallet 0400ed22-7e60-4059-be8c-11ee51a910f6. Balance changed: 1000.00 -> 700.00
+2026-07-19 06:15:40.984 [main] INFO  c.w.controller.WalletControllerTest - Starting WalletControllerTest using Java 21.0.11 with PID 9300 (started by maisx in C:\Users\maisx\Desktop\Itrum)
+2026-07-19 06:15:40.985 [main] DEBUG c.w.controller.WalletControllerTest - Running with Spring Boot v3.2.0, Spring v6.1.1
+2026-07-19 06:15:40.985 [main] INFO  c.w.controller.WalletControllerTest - No active profile set, falling back to 1 default profile: "default"
+2026-07-19 06:15:43.407 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-07-19 06:15:43.408 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-07-19 06:15:43.410 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2026-07-19 06:15:43.444 [main] INFO  c.w.controller.WalletControllerTest - Started WalletControllerTest in 2.84 seconds (process running for 3.772)
+2026-07-19 06:15:43.905 [main] INFO  c.w.controller.WalletController - Received wallet operation request: walletId=ef3fe0c0-bb4c-47ff-9453-f555323b4359, operation=DEPOSIT, amount=100.00
+2026-07-19 06:15:43.917 [main] INFO  c.w.controller.WalletController - Wallet operation completed successfully: walletId=ef3fe0c0-bb4c-47ff-9453-f555323b4359, new balance=1100.00
+2026-07-19 06:15:44.031 [main] INFO  c.w.controller.WalletController - Received wallet operation request: walletId=bb65fe41-b373-4d58-988e-9371489bd7e1, operation=WITHDRAW, amount=999999.00
+2026-07-19 06:15:44.035 [main] WARN  c.w.exception.GlobalExceptionHandler - Insufficient funds: Insufficient funds in wallet bb65fe41-b373-4d58-988e-9371489bd7e1. Required: 999999.00, Available: 1000.00 at path: /api/v1/wallet
+2026-07-19 06:15:44.326 [main] DEBUG c.w.service.WalletService - Processing DEPOSIT operation for wallet: f96933b8-b431-4eda-9469-2d8f45428bfc, amount: 100.00
+2026-07-19 06:15:44.327 [main] INFO  c.w.service.WalletService - Deposit of 100.00 to wallet f96933b8-b431-4eda-9469-2d8f45428bfc. Balance changed: 1000.00 -> 1100.00
+2026-07-19 06:15:44.328 [main] WARN  c.w.service.WalletService - Optimistic lock exception for wallet: f96933b8-b431-4eda-9469-2d8f45428bfc, retrying...
+2026-07-19 06:15:44.338 [main] DEBUG c.w.service.WalletService - Getting balance for wallet: ee5f01dd-a80c-4b1f-8400-4234e31ab3ac
+2026-07-19 06:15:44.344 [main] DEBUG c.w.service.WalletService - Processing WITHDRAW operation for wallet: 20b0cd2a-38ef-4a26-868d-63248eacbd25, amount: 200.00
+2026-07-19 06:15:44.349 [main] DEBUG c.w.service.WalletService - Processing DEPOSIT operation for wallet: 768f8b62-d2bc-4755-90e2-d3a821e1ee85, amount: 500.00
+2026-07-19 06:15:44.349 [main] INFO  c.w.service.WalletService - Deposit of 500.00 to wallet 768f8b62-d2bc-4755-90e2-d3a821e1ee85. Balance changed: 1000.00 -> 1500.00
+2026-07-19 06:15:44.354 [main] DEBUG c.w.service.WalletService - Processing DEPOSIT operation for wallet: a307f211-6ee4-40c1-a9fa-1872a849c124, amount: 100.00
+2026-07-19 06:15:44.355 [main] ERROR c.w.service.WalletService - Wallet not found: a307f211-6ee4-40c1-a9fa-1872a849c124
+2026-07-19 06:15:44.358 [main] DEBUG c.w.service.WalletService - Getting balance for wallet: e286430d-1534-4669-a4be-5d9415035218
+2026-07-19 06:15:44.358 [main] ERROR c.w.service.WalletService - Wallet not found: e286430d-1534-4669-a4be-5d9415035218
+2026-07-19 06:15:44.361 [main] DEBUG c.w.service.WalletService - Processing WITHDRAW operation for wallet: 3395db7d-3712-4a4b-8588-eaeac07de828, amount: 300.00
+2026-07-19 06:15:44.362 [main] INFO  c.w.service.WalletService - Withdraw of 300.00 from wallet 3395db7d-3712-4a4b-8588-eaeac07de828. Balance changed: 1000.00 -> 700.00

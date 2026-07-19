@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="1" author="developer" context="default">
+        <comment>Create wallets table with all necessary columns and constraints</comment>
+        <createTable tableName="wallets">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="wallet_id" type="UUID">
+                <constraints unique="true" nullable="false"/>
+            </column>
+            <column name="balance" type="DECIMAL(19,2)" defaultValueNumeric="0.00">
+                <constraints nullable="false"/>
+            </column>
+            <column name="version" type="BIGINT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP WITHOUT TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITHOUT TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createIndex tableName="wallets" indexName="idx_wallets_wallet_id">
+            <column name="wallet_id"/>
+        </createIndex>
+
+        <createIndex tableName="wallets" indexName="idx_wallets_updated_at">
+            <column name="updated_at"/>
+        </createIndex>
+
+        <rollback>
+            <dropTable tableName="wallets"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="2" author="developer" context="default">
+        <comment>Insert test wallet data</comment>
+        <sql>
+            INSERT INTO wallets (id, wallet_id, balance, version, created_at, updated_at)
+            VALUES
+            ('a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d', '123e4567-e89b-12d3-a456-426614174000', 10000.00, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+            ('b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e', '223e4567-e89b-12d3-a456-426614174001', 5000.00, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+            ('c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f', '323e4567-e89b-12d3-a456-426614174002', 0.00, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+            ('d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a', '423e4567-e89b-12d3-a456-426614174003', 100000.00, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+            ('e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b', '523e4567-e89b-12d3-a456-426614174004', 50000.00, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+        </sql>
+
+        <rollback>
+            <sql>
+                DELETE FROM wallets WHERE wallet_id IN (
+                '123e4567-e89b-12d3-a456-426614174000',
+                '223e4567-e89b-12d3-a456-426614174001',
+                '323e4567-e89b-12d3-a456-426614174002',
+                '423e4567-e89b-12d3-a456-426614174003',
+                '523e4567-e89b-12d3-a456-426614174004'
+                );
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="3" author="developer" context="default">
+        <comment>Add constraint to ensure balance is not negative</comment>
+        <sql>
+            ALTER TABLE wallets ADD CONSTRAINT chk_balance_non_negative
+            CHECK (balance >= 0);
+        </sql>
+
+        <rollback>
+            <sql>
+                ALTER TABLE wallets DROP CONSTRAINT IF EXISTS chk_balance_non_negative;
+            </sql>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>
